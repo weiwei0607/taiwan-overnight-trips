@@ -415,9 +415,15 @@ function showDetail(id) {
     if (s.type === "restaurant") {
       itemClass += " restaurant";
       navBtn = `<button class="nav-btn" onclick="event.stopPropagation(); window.open('${getGoogleMapsUrl(s.lat, s.lng, s.name)}', '_blank')">📍 導航</button>`;
-    } else if (s.type === "attraction") {
+    } else if (s.type === "attraction" || s.type === "activity") {
       itemClass += " attraction";
-      navBtn = `<button class="nav-btn" onclick="event.stopPropagation(); window.open('${getGoogleMapsUrl(s.lat, s.lng, s.name)}', '_blank')">📍 導航</button>`;
+      if (s.lat && s.lng) {
+        navBtn = `<button class="nav-btn" onclick="event.stopPropagation(); window.open('${getGoogleMapsUrl(s.lat, s.lng, s.name)}', '_blank')">📍 導航</button>`;
+      }
+    } else if (s.type === "accommodation") {
+      if (s.lat && s.lng) {
+        navBtn = `<button class="nav-btn" onclick="event.stopPropagation(); window.open('${getGoogleMapsUrl(s.lat, s.lng, s.name)}', '_blank')">📍 導航</button>`;
+      }
     }
 
     return `
